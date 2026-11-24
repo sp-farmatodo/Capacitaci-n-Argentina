@@ -1653,14 +1653,20 @@ const ACTS = [
     cierre:'El grupo analiza: ¿escuchó activamente?, ¿ofreció una solución factible?, ¿acompañó al cliente hasta el final? Se refuerzan los mensajes clave de la conducta.' },
   { n:4, conducta:'Personalizo el trato con el cliente', nombre:'Role playing', dur:'Taller de 2.5 horas', modo:'Oswaldo coordina los 4 role playing y rota a los participantes hasta que todos hayan pasado',
     objetivo:'Practicar la conducta Personalizo el trato con el cliente en situaciones simuladas.',
-    materiales:'4 situaciones de role playing relacionadas con la conducta',
-    dinamica:['Se realizan 4 role playing relacionados con la conducta.','En cada uno, los participantes representan una situación de atención al cliente.','Después de cada role playing, el grupo comenta cómo se aplicó la conducta.'],
-    cierre:'Conclusiones del grupo sobre cómo personalizar el trato con el cliente en tienda.' },
-  { n:5, conducta:'Deleito al cliente más allá del Gracias', nombre:'Chapa del Deleite', dur:'Taller de 2.5 horas', modo:'Se lanza en el taller con todos los participantes, repitiendo la ruleta de situaciones hasta que todos hayan pasado; cada participante lleva la dinámica de la chapa a su tienda durante el mes',
-    objetivo:'Instalar el hábito de identificar oportunidades cotidianas para generar experiencias memorables.',
-    materiales:'Chapas o pines de reconocimiento, ruleta de situaciones e instructivo', link:'https://claudiagarcia-create.github.io/Ruleta-Conductas/',
-    dinamica:['Lanzamiento: se presenta la dinámica y se refuerza qué es "deleitar" con la ruleta de situaciones.','Una chapa circula por la tienda: la recibe quien logra una acción de deleite validada por el supervisor.','Preguntas de chequeo: ¿esto lo tenía que hacer de todos modos? ¿El cliente lo recordará mañana?'],
-    cierre:'Al final del mes, el equipo comparte acciones de deleite que lo inspiraron. Seguimiento diario: "¿Qué hiciste hoy que tu cliente recordará?"' },
+    materiales:'4 situaciones de role playing (abajo) y las 5 acciones de la conducta impresas',
+    dinamica:['Se forman parejas: un participante es el colaborador y otro el cliente; el resto observa.','Se representa la situación (3 a 4 minutos).','Los observadores marcan qué acciones de la conducta se aplicaron y cuáles faltaron.','Se repite la escena aplicando la conducta completa y se rotan los roles.'],
+    situaciones:[
+      { t:'La clienta que busca en la góndola', caso:'Una señora de unos 70 años lleva varios minutos en la góndola de cuidado personal leyendo los envases. Dice que busca "algo para el dolor de las rodillas".', si:'Identifica su perfil, se acerca, le pregunta qué necesita y desde cuándo le duele, le recomienda opciones adecuadas, le explica cómo usarlas y le sugiere consultar al farmacéutico si hace falta.', no:'Le dice "está en el pasillo 4" sin acompañarla ni preguntarle nada.', acciones:'Identifico su perfil · Le brindo asesoría especializada' },
+      { t:'El cliente de todos los meses', caso:'Carlos viene cada mes a comprar el mismo producto. Hoy entra y se dirige directo al mostrador.', si:'Lo saluda por su nombre, le pregunta si viene por lo de siempre, lo tiene listo y le avisa si hay alguna novedad sobre ese producto.', no:'Lo atiende como a un desconocido y le pide que repita qué necesita.', acciones:'Lo llamo por su nombre · Identifico clientes frecuentes y me adelanto a sus solicitudes' },
+      { t:'La mamá con pañales', caso:'Una mamá joven, con un bebé en brazos, llega a la caja con un paquete de pañales. Esta semana hay una promoción en toallitas húmedas y crema para paspaduras.', si:'Cobra los pañales y le comenta la promoción de toallitas y crema, que tiene que ver con su compra, sin presionarla.', no:'No le menciona nada, o le ofrece la promoción de un perfume que no tiene relación con lo que está comprando.', acciones:'Identifico su perfil · Comunico al cliente sobre las ofertas que le pueden interesar' },
+      { t:'El protector solar', caso:'Un muchacho de unos 20 años toma el protector solar más caro y va a la caja. En la tarjeta de puntos aparece su nombre: Tomás. Comenta que se va a la playa.', si:'Lo llama por su nombre, le pregunta su tipo de piel y cuánto tiempo va a estar al sol, le confirma si ese protector es el adecuado o le sugiere otro, y le explica cada cuánto reaplicarlo.', no:'Le cobra sin preguntar nada y le dice "gracias, que tengas buen día".', acciones:'Lo llamo por su nombre · Le brindo asesoría especializada en su compra' }
+    ],
+    cierre:'Preguntas para el grupo: ¿qué acciones de la conducta vieron? ¿Qué cambió para el cliente cuando se aplicó la conducta? ¿Qué situación de su tienda se parece a esta?' },
+  { n:5, conducta:'Deleito al cliente más allá del Gracias', nombre:'La Ruleta del Deleite', dur:'Taller de 2.5 horas', modo:'Oswaldo gira la ruleta y el grupo analiza cada situación en equipo; se repite hasta que todos los participantes hayan pasado',
+    objetivo:'Analizar en equipo situaciones reales de tienda y acordar acciones que deleiten al cliente más allá del gracias.',
+    materiales:'Ruleta de situaciones', link:'https://claudiagarcia-create.github.io/Ruleta-Conductas/',
+    dinamica:['En equipo, lean el caso presentado por la ruleta.','Cuestiónense: «¿Qué acción realizaría?».','Escuchen las respuestas.','Analicen la sugerencia en equipo.'],
+    cierre:'Conclusiones del grupo sobre las acciones que deleitan al cliente en tienda.' },
 ];
 // Actividad de cada pilar, igual en los 5 ciclos
 const ACT_PILAR = { nombre: 'Tú haces, yo observo', desc: n => `Los participantes aplican el Pilar ${n} en la sala y Oswaldo Saldivia los observa y les da feedback. Se repite hasta que todos hayan pasado.` };
@@ -1689,7 +1695,7 @@ function nxRenderActs() {
 window.nxOpenAct = n => { const a = ACTS[n-1], c = NX_COLORS[2];
   nxModal(c, `🔁 Práctica Aplicada · ${actRango(n)}`, `Conducta ${n} y Pilar ${n}`, `Conducta ${n}: ${a.conducta} · ${CONFIG.pilares[n-1]}`,
     mf('👥 Participación', 'Todos los participantes del taller viven las actividades. Si la dinámica es para pocos participantes, se repite las veces necesarias hasta que todos pasen.', true) + mf('🎯 Actividad de la conducta', `${a.nombre} · ${a.dur}`) + mf('📍 En el taller', a.modo) + mf(`🏛 Actividad del Pilar ${n}`, `<b>"${ACT_PILAR.nombre}"</b><br>${ACT_PILAR.desc(n)}`, true) + mf('🎯 Objetivo', a.objetivo, true) + mf('🧰 Materiales', a.materiales + (a.link ? `<br><a href="${a.link}" target="_blank" rel="noopener" style="color:${c.color};font-weight:800">Abrir ruleta →</a>` : ''), true)
-    + mf('🔁 Dinámica', a.dinamica.map((x, i) => `${i+1}. ${nesc(x)}`).join('<br>'), true) + mf('💬 Cierre', a.cierre, true) + mf('🗓 Meses', actRango(n), true)); };
+    + mf('🔁 Dinámica', a.dinamica.map((x, i) => `${i+1}. ${nesc(x)}`).join('<br>'), true) + (a.situaciones ? mf('🎭 Situaciones', a.situaciones.map((x, i) => `<div style="margin:${i ? 12 : 4}px 0 0"><b>${i+1}. ${nesc(x.t)}</b><br>${nesc(x.caso)}<br><span style="color:#1e8e4e">✔ Aplica la conducta:</span> ${nesc(x.si)}<br><span style="color:#c0392b">✘ No la aplica:</span> ${nesc(x.no)}<br><span style="font-size:12px;color:var(--muted)">Acciones: ${nesc(x.acciones)}</span></div>`).join(''), true) : '') + mf('💬 Cierre', a.cierre, true) + mf('🗓 Meses', actRango(n), true)); };
 
 // ---- Progreso (mismo formato que Mónica) ----
 // ▼▼▼ PEGA AQUÍ ENTRE LAS COMILLAS LA URL DE TU APPS SCRIPT (termina en /exec) ▼▼▼
