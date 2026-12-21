@@ -262,8 +262,8 @@ thead th.week-even .date-box { background:#eef2fb; }
         <span style="font-size:13px;font-weight:800;color:#27ae60">Ver planificación →</span>
       </a><a href="#" onclick="goToStatus();return false;" style="background:#fff;border-radius:18px;padding:32px 28px;text-align:left;text-decoration:none;display:flex;flex-direction:column;border-top:4px solid #e74c3c;transition:transform .2s,box-shadow .2s">
         <div style="margin-bottom:16px;line-height:1"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="4" y1="20" x2="20" y2="20" stroke="#e74c3c" stroke-width="1.6" stroke-linecap="round"/><rect x="6" y="12" width="3.2" height="8" rx="0.6" fill="#e74c3c"/><rect x="11" y="8" width="3.2" height="12" rx="0.6" fill="#e74c3c"/><rect x="16" y="4.5" width="3.2" height="15.5" rx="0.6" fill="#e74c3c"/></svg></div>
-        <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#e74c3c;margin-bottom:6px">Lo realizado · participación</div><div style="font-size:19px;font-weight:800;color:var(--navy);margin-bottom:8px;line-height:1.25">Estatus de participación de Conductas y Pilares</div>
-        <div style="font-size:13px;font-weight:500;color:var(--muted);line-height:1.55;flex:1;margin-bottom:20px">Resultados y seguimiento de los talleres introductorios de Conductas y Pilares, por área y farmacia.</div>
+        <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#e74c3c;margin-bottom:6px">Seguimiento · 2027</div><div style="font-size:19px;font-weight:800;color:var(--navy);margin-bottom:8px;line-height:1.25">Estatus de participación · Ciclo 1</div>
+        <div style="font-size:13px;font-weight:500;color:var(--muted);line-height:1.55;flex:1;margin-bottom:20px">Avance de Práctica Aplicada e inducción inicial, por área y farmacia, actualizado desde la planilla de asistencia.</div>
         <span style="font-size:13px;font-weight:800;color:#e74c3c">Ver dashboard →</span>
       </a>
     </div>
@@ -437,7 +437,7 @@ thead th.week-even .date-box { background:#eef2fb; }
     <div id="histResumen"></div>
     <div class="cap-grid" id="histCards" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
     <div style="display:flex;justify-content:flex-end;margin:-12px 0 26px">
-      <a href="#" onclick="goToStatus();return false;" style="display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#e74c3c;background:#fdecea;border:1px solid #f5c2bd;border-radius:100px;padding:7px 16px;text-decoration:none">Ver resultados y estatus de participación →</a>
+      <a href="#" onclick="goToHistoricalStatus();return false;" style="display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#e74c3c;background:#fdecea;border:1px solid #f5c2bd;border-radius:100px;padding:7px 16px;text-decoration:none">Ver resultados y estatus de participación →</a>
     </div>
     <div class="section-label">Actividades relacionadas · plan de octubre a diciembre de 2026</div>
     <div class="cap-grid" id="histRelacionadas" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
@@ -468,6 +468,15 @@ thead th.week-even .date-box { background:#eef2fb; }
       <div id="histCalContent"></div>
     </div>
     <div id="nxTabProp" style="display:none"><div id="nxPropuestas"></div></div>
+    <section id="histParticipation" style="scroll-margin-top:24px;margin-top:44px">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+        <div class="section-label" style="margin:0">Estatus de participación · Talleres introductorios · 2026</div>
+        <button type="button" class="filter-btn active" onclick="nsRefresh()">↻ Actualizar histórico</button>
+      </div>
+      <p style="font-size:13px;color:var(--text-mid);font-weight:700;margin-bottom:22px">5 Conductas de Servicio y 5 Pilares de la Operación · 26 de octubre – 11 de diciembre de 2026.</p>
+      <div id="nsContent"></div>
+      <div id="nsEncuesta"></div>
+    </section>
     <a href="#" onclick="goToNext();return false;" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:16px;padding:22px 26px;margin:40px auto 0;max-width:1100px;text-decoration:none;box-shadow:0 6px 28px rgba(15,30,74,0.25)"><div><div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--sky);margin-bottom:4px">Lo que viene · enero – octubre 2027</div><div style="font-size:18px;font-weight:800">Práctica Aplicada · Ciclos 1 y 2</div></div><span style="font-size:13px;font-weight:800;background:#fff;color:var(--navy);border-radius:100px;padding:8px 16px;white-space:nowrap">Ver planificación →</span></a>
   </div>
 
@@ -546,23 +555,22 @@ thead th.week-even .date-box { background:#eef2fb; }
     </div>
   </div>
 
-<!-- ══ VISTA 5: LO REALIZADO · ESTATUS DE PARTICIPACIÓN ══ -->
+<!-- ══ VISTA 5: ESTATUS DE PARTICIPACIÓN DEL CICLO 1 ══ -->
 <div id="nstatus" style="display:none;background:var(--offwhite)">
   <div class="hero-ex">
     <div class="hero-flag">
       <svg class="flag-svg" width="42" height="28" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg"><rect width="900" height="200" y="0" fill="#74acdf"/><rect width="900" height="200" y="200" fill="#fff"/><rect width="900" height="200" y="400" fill="#74acdf"/><g transform="translate(450,300)"><circle r="55" fill="#F6B40E" stroke="#85340A" stroke-width="5"/><circle r="36" fill="#F6B40E"/><g stroke="#85340A" stroke-width="5"><line x1="0" y1="-67" x2="0" y2="-82"/><line x1="0" y1="67" x2="0" y2="82"/><line x1="-67" y1="0" x2="-82" y2="0"/><line x1="67" y1="0" x2="82" y2="0"/><line x1="-47" y1="-47" x2="-58" y2="-58"/><line x1="47" y1="-47" x2="58" y2="-58"/><line x1="-47" y1="47" x2="-58" y2="58"/><line x1="47" y1="47" x2="58" y2="58"/><line x1="-25" y1="-64" x2="-31" y2="-77"/><line x1="25" y1="-64" x2="31" y2="-77"/><line x1="-64" y1="-25" x2="-77" y2="-31"/><line x1="64" y1="-25" x2="77" y2="-31"/><line x1="-25" y1="64" x2="-31" y2="77"/><line x1="25" y1="64" x2="31" y2="77"/><line x1="-64" y1="25" x2="-77" y2="31"/><line x1="64" y1="25" x2="77" y2="31"/></g><ellipse cx="0" cy="-8" rx="12" ry="16" fill="#85340A"/><circle cx="-8" cy="-3" r="4" fill="#85340A"/><circle cx="8" cy="-3" r="4" fill="#85340A"/><path d="M -12 5 Q 0 18 12 5" stroke="#85340A" stroke-width="3" fill="none"/></g></svg>
-      <span class="hero-tag">Lo realizado · participación</span>
+      <span class="hero-tag">Práctica Aplicada · Argentina 2027</span>
     </div>
-    <h1 class="hero-title-ex">Estatus de participación<br><span>Conductas y Pilares</span></h1>
-    <p class="hero-sub-ex">Resultados y seguimiento de los talleres introductorios de Conductas y Pilares, por área y por farmacia.</p>
+    <h1 class="hero-title-ex">Estatus de participación<br><span>Práctica Aplicada · Ciclo 1</span></h1>
+    <p class="hero-sub-ex">Conducta 1 y Pilar 1 · 11 de enero al 5 de febrero de 2027. Seguimiento de las convocatorias de práctica aplicada e inducción inicial.</p>
   </div>
   <div class="content-ex">
     <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:20px">
-      <a href="#" onclick="goToPlanning();return false;" style="display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--blue2);background:var(--blue-lt);border:1px solid #c5d0f8;border-radius:100px;padding:7px 16px;text-decoration:none">Ver lo realizado →</a>
-      <a href="#" onclick="nsRefresh();return false;" style="display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#fff;background:var(--navy);border-radius:100px;padding:7px 16px;text-decoration:none">↻ Actualizar</a>
+      <a href="#" onclick="goToHistoricalStatus();return false;" style="display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--blue2);background:var(--blue-lt);border:1px solid #c5d0f8;border-radius:100px;padding:7px 16px;text-decoration:none">Ver resultados históricos 2026 →</a>
+      <a href="#" onclick="goToNext();return false;" style="display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#238849;background:#e9f7ef;border:1px solid #b7e4c7;border-radius:100px;padding:7px 16px;text-decoration:none">Ver planificación →</a>
     </div>
-    <div id="nsContent"></div>
-    <div id="nsEncuesta"></div>
+    <div id="c1StatusAttendance" style="scroll-margin-top:24px"></div>
   </div>
 </div>
 
@@ -611,7 +619,12 @@ function goToStatus(){
   document.getElementById('homeBtn').style.display='flex';
   currentView = 'status';
   window.scrollTo({top:0,behavior:'smooth'});
-  if (window.nsInitOnce) window.nsInitOnce();
+  if (window.c1StatusInit) window.c1StatusInit();
+}
+
+function goToHistoricalStatus(){
+  if (currentView !== 'exec') goToPlanning();
+  document.getElementById('histParticipation').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 function goHome(){
@@ -1958,10 +1971,10 @@ function c1Totals(rows) {
 }
 const c1Pct = (n,t) => t ? Math.round(n/t*100)+'%' : '—';
 function c1RenderAttendance(){
-  const box=document.getElementById('c1Attendance'); if(!box) return;
+  const boxes=['c1Attendance','c1StatusAttendance'].map(id=>document.getElementById(id)).filter(Boolean); if(!boxes.length) return;
   const total=c1Totals(c1Attendance);
   const bar=(n,t,col)=>`<div style="display:flex;align-items:center;gap:7px"><div style="height:8px;min-width:50px;flex:1;background:#eef1f8;border-radius:5px;overflow:hidden"><div style="height:100%;width:${t?Math.min(100,n/t*100):0}%;background:${col}"></div></div><span style="white-space:nowrap;font-weight:800">${n}/${t} · ${c1Pct(n,t)}</span></div>`;
-  box.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px"><div class="section-label" style="margin:0">Estatus de participación · Ciclo 1 · bloque 1</div>${C1_ASISTENCIA_API?'<button class="filter-btn active" onclick="c1Refresh()">↻ Actualizar</button>':''}</div>
+  const html=`<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px"><div class="section-label" style="margin:0">Estatus de participación · Ciclo 1 · bloque 1</div>${C1_ASISTENCIA_API?'<button class="filter-btn active" onclick="c1Refresh()">↻ Actualizar</button>':''}</div>
     <p style="font-size:12px;color:var(--text-mid);margin-bottom:16px">${c1Error?nesc(c1Error)+' · ':''}${c1Connected?'Actualización de Apps Script':(C1_ASISTENCIA_API?'Último corte disponible de la planilla':'Corte de la planilla · conexión automática pendiente')} · ${nesc(c1Date)}. El porcentaje se calcula sobre convocatorias; pendientes y reprogramados no cuentan como asistentes.</p>
     <div class="kpi-row" style="margin-bottom:20px">
       ${c1Kpi(c1Pct(total.practica.asistieron,total.practica.convocados),'Práctica · '+total.practica.asistieron+' de '+total.practica.convocados+' convocatorias','var(--green)')}
@@ -1975,8 +1988,10 @@ function c1RenderAttendance(){
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px"><div class="section-label" style="margin:0">Por farmacia / unidad</div><div class="filters" style="margin:0">${['Todas','Área 1','Área 2','Área 3'].map((t,i)=>`<button class="filter-btn ${c1Area===i?'active':'inactive'}" onclick="c1SetArea(${i})">${t}</button>`).join('')}</div></div>
     <div class="cal-wrap" style="margin-bottom:35px"><div class="cal-scroll"><table style="width:100%;min-width:890px;border-collapse:collapse;font-size:12px"><thead><tr>${['Farmacia / unidad','Área','Convocados','Asistieron','Pendientes','No asistieron','Reprogramados','Práctica','Inducción'].map(c1Th).join('')}</tr></thead>
     <tbody>${c1Attendance.filter(r=>!c1Area||r.area===c1Area).map(r=>`<tr style="border-top:1px solid var(--border)"><td style="padding:9px 12px;font-weight:800;color:var(--navy)">${nesc(r.unidad)}</td><td style="padding:9px 12px">${r.area}</td>${['convocados','asistieron','pendientes','noAsistieron','reprogramados'].map(k=>`<td style="padding:9px 12px;text-align:center">${r[k]}</td>`).join('')}<td style="padding:9px 12px">${bar(r.practica.asistieron,r.practica.convocados,'var(--green)')}</td><td style="padding:9px 12px">${bar(r.induccion.asistieron,r.induccion.convocados,'var(--blue2)')}</td></tr>`).join('')}</tbody></table></div></div>`;
+  boxes.forEach(box=>{box.innerHTML=html;});
 }
 window.c1SetArea=a=>{c1Area=a;c1RenderAttendance();};
+window.c1StatusInit=()=>{c1RenderAttendance();c1Refresh();};
 window.c1Refresh=async()=>{
   if(!C1_ASISTENCIA_API || c1Busy) return;
   c1Busy=true;
@@ -2000,7 +2015,7 @@ let nxInit = false, histInit = false;
 window.nxInitOnce = () => { if (nxInit) { c1Refresh(); return; } nxInit = true; nxRenderResumen(); nxRenderCards(); nxRenderActs(); c1RenderPlan(); c1RenderAttendance(); c1Refresh(); nxRenderKPIs(); nxRenderFilters(); nxRenderCalendar(); };
 window.histInitOnce = () => { if (histInit) { nxFetchProgress(); return; } histInit = true; histRenderCards(); nxRenderResumen(); nxRenderFilters(true); nxRenderCalendar(true); nxFetchProgress(); };
 
-// ===== Vista: Estatus de participación de lo que viene =====
+// ===== Histórico de participación · talleres introductorios 2026 =====
 const normaT = v => String(v || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^FARMACIA\s+/, '').replace(/,/g, '.').replace(/\s+/g, ' ').trim();
 let NXDATA = null, nsArea = 0, nsInit = false;
 // Equivalencias confirmadas entre el nombre en el plan y el nombre en la nómina
